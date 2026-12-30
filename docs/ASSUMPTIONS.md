@@ -19,3 +19,14 @@ One line each: the question, the choice, and why.
 - **How much notice do residents need?** Three days. My assumption, not a legal rule.
 - **Can a supervisor override a blocker?** No. It is a real need, but it needs logins to mean anything.
 - **Does a missing crew block work?** No. The crew is shown for information only.
+
+## The app
+- **When can a ticket be renewed?** Only once the renewal banner shows. K.S.A. 66-1804(e) limits repeated requests.
+- **What does "Record renewal request" do?** It records a request already made with Kansas 811. The app contacts nobody.
+- **What start date does a renewal get?** The earliest legal day, two full working days after today.
+- **What date do responses and deliveries get?** The day they are recorded. There is no way to backdate them.
+- **Can a finished job be changed?** No, so its record stays as it was.
+- **Can work be finished while "Stop digging" shows?** Yes. Finishing ends digging, so it is always safe.
+- **When does the sample data refresh?** Each new day, until someone makes a change. After that, "Reset to sample data" brings the dates back up to date.
+- **What if the saved data can't be read?** The app says so, shows sample data, and keeps a copy of the old data in the browser on the next save.
+- **Why no `react-hook-form`?** There is one short form, and Zod already checks it.

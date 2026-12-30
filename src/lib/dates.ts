@@ -12,6 +12,20 @@ const toMs = (date: string): number => Date.parse(`${date}T00:00:00Z`)
 const toDate = (ms: number): string => new Date(ms).toISOString().slice(0, 10)
 const weekday = (date: string): number => new Date(toMs(date)).getUTCDay()
 
+// Built once, because creating a formatter is slow.
+const kansasFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+const labelFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC',
+  weekday: 'short',
+  month: 'short',
+  day: 'numeric',
+})
+
 export function addDays(date: string, days: number): string {
   return toDate(toMs(date) + days * MS_PER_DAY)
 }
@@ -26,24 +40,14 @@ export function daysBetween(from: string, to: string): number {
  * tomorrow during a Kansas evening, and could unlock a job a day early.
  */
 export function kansasToday(now: Date = new Date()): string {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Chicago',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(now)
+  const parts = kansasFormat.formatToParts(now)
   const part = (type: string) => parts.find((p) => p.type === type)?.value
   return `${part('year')}-${part('month')}-${part('day')}`
 }
 
 /** For example "Tue, Jan 5". */
 export function formatDate(date: string): string {
-  return new Intl.DateTimeFormat('en-US', {
-    timeZone: 'UTC',
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  }).format(toMs(date))
+  return labelFormat.format(toMs(date))
 }
 
 /** The nth Monday, Thursday and so on of a month. */
@@ -85,12 +89,23 @@ function observedOn(holiday: string): string {
   return holiday
 }
 
+const observedByYear = new Map<number, Set<string>>()
+
+/** The days a year's holidays are observed on. Kept after the first call, since they never change. */
+function observedHolidays(year: number): Set<string> {
+  const known = observedByYear.get(year)
+  if (known !== undefined) return known
+  const observed = new Set(holidays(year).map(observedOn))
+  observedByYear.set(year, observed)
+  return observed
+}
+
 export function isWorkingDay(date: string): boolean {
   const day = weekday(date)
   if (day === SATURDAY || day === SUNDAY) return false
   const year = Number(date.slice(0, 4))
   // Next year is included because its New Year's Day can be observed on December 31.
-  return ![...holidays(year), ...holidays(year + 1)].some((holiday) => observedOn(holiday) === date)
+  return !observedHolidays(year).has(date) && !observedHolidays(year + 1).has(date)
 }
 
 /**

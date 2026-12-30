@@ -3,7 +3,7 @@
 import { RESIDENT_NOTICE_DAYS } from './constants'
 import { addDays, formatDate } from './dates'
 import type { DigArea } from './schemas'
-import { expiresOn, getConflicts, getTicketProblems, isExpired } from './tickets'
+import { getConflicts, getTicketProblems, isExpired, latestTicket } from './tickets'
 
 /**
  * Every ticket reason the area can't be dug on today.
@@ -12,13 +12,11 @@ import { expiresOn, getConflicts, getTicketProblems, isExpired } from './tickets
  * is in the ground, so it blocks work even if another ticket is clear.
  */
 export function getDigBlockers(area: DigArea, today: string): string[] {
-  if (area.tickets.length === 0) return ['There is no 811 ticket for this area.']
+  const latest = latestTicket(area)
+  if (latest === undefined) return ['There is no 811 ticket for this area.']
 
   const live = area.tickets.filter((ticket) => !isExpired(ticket, today))
-  if (live.length === 0) {
-    const latest = area.tickets.reduce((a, b) => (expiresOn(b) > expiresOn(a) ? b : a))
-    return getTicketProblems(latest, today)
-  }
+  if (live.length === 0) return getTicketProblems(latest, today)
 
   const hasClearTicket = live.some((ticket) => getTicketProblems(ticket, today).length === 0)
   return live.flatMap((ticket) =>

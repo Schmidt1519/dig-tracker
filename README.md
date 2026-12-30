@@ -8,4 +8,3 @@ Unofficial demo built from public information. Not affiliated with any internet 
 npm install
 npm run dev
 ```
-# dig-tracker
