@@ -36,7 +36,7 @@ export function AreaPage({ area, audit, today, onAction, onBack }: Props) {
       </div>
       <p>
         {area.homesAffected} homes affected. {area.crew ?? 'No crew assigned'}. Planned start{' '}
-        {formatDate(area.digStartOn)}.{summary.daysLeft !== '' && ` Ticket: ${summary.daysLeft.toLowerCase()}.`}
+        {formatDate(area.digStartOn)}.{summary.daysLeft !== '' && ` Ticket: ${summary.daysLeft}.`}
       </p>
 
       {summary.state === 'Stop digging' && (
