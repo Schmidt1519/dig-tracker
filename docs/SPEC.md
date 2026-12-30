@@ -26,14 +26,16 @@ Question it answers: is this crew cleared to dig today, and do the neighbors kno
 ## Data model
 Dates are `YYYY-MM-DD` strings. `null` means no value.
 - **DigArea**: id, name, town, homesAffected, digStartOn, crew | null, status (Planned, In Progress, Done), tickets[], notices[]
-- **Ticket**: id, number, requestedOn, responses[] of { utility, result (Pending, Marked, Clear, Conflict), respondedOn | null }
+- **Ticket**: id, number, requestedOn, startOn (the excavation start date), responses[] of { utility, result (Pending, Marked, Clear, Conflict), respondedOn | null }
 - **Notice**: id, type (Door hanger, Text), body, status (Draft, Approved, Delivered), deliveredOn | null
 - **AuditEntry**: id, digAreaId, field, oldValue, newValue, changedAt (UTC timestamp)
 
 ## Rules
-- A ticket is valid for 20 calendar days, and an update must be requested by the 17th calendar day. Source: https://ks.qcweb.occinc.com/
-- Two full working days must pass between the request and digging. My source is a 2017 summary of state law, so confirm it at kansas811.com. Skip weekends and a short holiday list kept with the constants
-- An area is cleared when at least one ticket is unexpired, past its waiting period, and has every response Marked or Clear
+- A ticket is valid for 20 calendar days from its excavation start date (K.S.A. 66-1804(c)). No digging before that date
+- An update must be requested by the 17th calendar day (Kansas 811 operator notice, https://ks.qcweb.occinc.com/), or earlier if a weekend or holiday would leave a gap
+- Two full working days must pass between the request and digging (K.S.A. 66-1804(a)). Skip weekends and the holidays in K.S.A. 66-1802(w). The start date can be at most 20 days after the request
+- An area is cleared when at least one ticket is unexpired, past its waiting period, and has every response Marked or Clear. A ticket with no responses listed is not cleared
+- A Conflict on any unexpired ticket blocks work, even if another ticket is cleared
 - "Start work" also needs a notice delivered at least 3 days earlier
 - Renewing adds a new ticket with all responses Pending. The old one still counts until it expires
 - In Progress with no cleared ticket: show "Stop digging"
@@ -42,7 +44,7 @@ Dates are `YYYY-MM-DD` strings. `null` means no value.
 New notices start from a built-in door hanger or text template filled from the area's own fields. No live AI calls.
 
 ## Decisions already made: tell me if one looks wrong
-- **The request date is day 1.** The official count may start later. This choice expires tickets sooner, which is the safe direction.
+- **The ticket's start date is day 1.** The statute could be read as one day longer. This choice expires tickets sooner, which is the safe direction.
 - **Three days' notice to residents** is my assumption, kept as a named constant.
 - **No override button.** A supervisor override is a real need, but it needs logins to mean anything.
 
