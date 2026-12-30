@@ -55,3 +55,12 @@ export type Ticket = z.infer<typeof ticketSchema>
 export type Notice = z.infer<typeof noticeSchema>
 export type DigArea = z.infer<typeof digAreaSchema>
 export type AuditEntry = z.infer<typeof auditEntrySchema>
+
+/** Everything saved in the browser. */
+export const trackerStateSchema = z.object({
+  /** The day the sample data was built for. */
+  seededOn: dateString,
+  areas: z.array(digAreaSchema),
+  audit: z.array(auditEntrySchema),
+})
+export type TrackerState = z.infer<typeof trackerStateSchema>

@@ -1,64 +1,25 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --ink: #1c1c1a;
+  --ink-soft: #55544f;
+  --surface: #ffffff;
+  --surface-soft: #f5f5f2;
+  --border: #d9d8d2;
+  --control: #7d7b73;
+  --focus: #14508f;
+  --bad: #a31515;
+  --bad-soft: #fdecea;
+  --warn: #7a4b00;
+  --warn-soft: #fdf3dc;
+  --good: #1d6330;
+  --good-soft: #e6f4e9;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
 }
 
@@ -66,46 +27,302 @@ body {
   margin: 0;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+/* Headings take focus only when the page changes, so screen readers announce the new page. */
+h2:focus {
+  outline: none;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+
+/* ---------- Page ---------- */
+
+header,
+main,
+footer,
+.notice-811 {
+  padding: 12px max(16px, calc((100% - 1060px) / 2));
 }
-p {
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
+header h1 {
   margin: 0;
+  font-size: 20px;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+header p {
+  margin: 0;
+  color: var(--ink-soft);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.notice-811 {
+  margin: 0;
+  background: var(--surface-soft);
+  border-block: 1px solid var(--border);
+}
+
+footer {
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+h2 {
+  margin: 12px 0;
+  font-size: 24px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+main > section {
+  margin-top: 24px;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.soft {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+/* ---------- Controls ---------- */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 6px 14px;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--surface-soft);
+}
+
+button:disabled {
+  color: var(--ink-soft);
+  background: var(--surface-soft);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+button.primary:not(:disabled) {
+  color: #fff;
+  background: var(--focus);
+  border-color: var(--focus);
+}
+
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--focus);
+  text-align: left;
+  text-decoration: underline;
+}
+
+input,
+select,
+textarea {
+  padding: 6px 8px;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  margin: 4px 0 10px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.field {
+  display: grid;
+  gap: 2px;
+  max-width: 460px;
+  margin-bottom: 14px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--bad);
+}
+
+.error {
+  color: var(--bad);
+  font-size: 14px;
+}
+
+/* ---------- Status ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge.bad {
+  color: #fff;
+  background: var(--bad);
+}
+
+.badge.warn {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.badge.good {
+  color: var(--good);
+  background: var(--good-soft);
+}
+
+.badge.quiet {
+  color: var(--ink-soft);
+  background: var(--surface-soft);
+}
+
+.banner {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 8px;
+}
+
+.banner.stop {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.banner.renew {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.banner ul,
+.card ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+.banner ul:last-child,
+.banner p:last-child {
+  margin-bottom: 0;
+}
+
+.reminder {
+  margin: 18px 0;
+  padding-left: 14px;
+  border-left: 4px solid var(--bad);
+}
+
+/* ---------- Tables and cards ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 8px 0;
+  text-align: left;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  font-size: 14px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+td .soft,
+th .soft {
+  display: block;
+  font-weight: 400;
+}
+
+.card {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.card p {
+  margin: 0 0 10px;
+}
+
+.card .responses {
+  padding: 0;
+  list-style: none;
+}
+
+.responses li {
+  display: grid;
+  grid-template-columns: minmax(90px, 160px) 130px 1fr;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 4px 0;
+}
+
+.notice-body {
+  white-space: pre-line;
+}
+
+/* Keep "Last day Mon, Jan 4" on one line. The table scrolls sideways on a phone. */
+td:nth-child(3) .soft {
+  white-space: nowrap;
 }

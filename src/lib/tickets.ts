@@ -1,6 +1,6 @@
 import { LAST_UPDATE_DAY, RENEW_WARNING_DAYS, TICKET_LIFE_DAYS } from './constants'
 import { addDays, daysBetween, earliestDigOn, formatDate } from './dates'
-import type { Ticket, UtilityResponse } from './schemas'
+import type { DigArea, Ticket, UtilityResponse } from './schemas'
 
 /** Which day of its life the ticket is on. The start date is day 1. */
 export function ticketDay(ticket: Ticket, today: string): number {
@@ -14,6 +14,11 @@ export function expiresOn(ticket: Ticket): string {
 
 export function isExpired(ticket: Ticket, today: string): boolean {
   return today > expiresOn(ticket)
+}
+
+/** The ticket that lasts longest, or undefined if there are none. */
+export function latestTicket(area: DigArea): Ticket | undefined {
+  return area.tickets.toSorted((a, b) => expiresOn(b).localeCompare(expiresOn(a)))[0]
 }
 
 /**
